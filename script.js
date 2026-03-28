@@ -10,8 +10,9 @@ const sections = document.querySelectorAll('section');
 
 // Typing Animation
 const textArray = [
+    "BTech IT Student",
     "DevOps Enthusiast",
-    "Web Developer",
+    "MERN Stack Developer",
     "Problem Solver"
 ];
 let textIndex = 0;
