@@ -95,11 +95,32 @@ function scrollToTop() {
     });
 }
 
-// Form Submission (placeholder)
+// Form Submission with EmailJS
 function handleFormSubmit(e) {
     e.preventDefault();
-    alert('Thank you for your message! I\'ll get back to you soon.');
-    e.target.reset();
+    
+    // Get form data
+    const formData = new FormData(e.target);
+    const templateParams = {
+        from_name: formData.get('name'), // Assuming input name="name"
+        from_email: formData.get('email'), // Assuming input name="email"
+        message: formData.get('message'), // Assuming textarea name="message"
+        to_name: 'Saurabh Tripathi'
+    };
+    
+    // Replace with your EmailJS IDs
+    const serviceID = 'service_pe4h0tk';
+    const templateID = 'template_ei632ib';
+    const publicKey = 'LSepgMhuhML8tOj0h';
+    
+    emailjs.send(serviceID, templateID, templateParams, publicKey)
+        .then(function(response) {
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            e.target.reset();
+        }, function(error) {
+            alert('Oops! Something went wrong. Please try again later.');
+            console.error('EmailJS error:', error);
+        });
 }
 
 // Event Listeners
